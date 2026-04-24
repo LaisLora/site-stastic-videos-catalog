@@ -1,0 +1,74 @@
+{
+  "_comentario": "Arquivo de exemplo. Copie para data/videos.json e substitua os campos.",
+
+  "versao": "1.0.0",
+  "atualizado_em": "AAAA-MM-DD",
+  "fonte": "Texto curto descrevendo a origem dos vídeos (opcional).",
+
+  "categorias": [
+    {
+      "_comentario": "id: usado em data-categoria nos cards de categoria do index.html",
+      "id": "tutoriais",
+      "nome": "Tutoriais",
+      "emoji": "📚"
+    },
+    {
+      "id": "palestras",
+      "nome": "Palestras",
+      "emoji": "🎤"
+    }
+  ],
+
+  "series": [
+    {
+      "_comentario": "Séries são opcionais. Use quando uma categoria tem vídeos em sequência (ex.: episódios de um curso). A categoria 'livros' de exemplo abaixo agrupa vídeos por 'serie'.",
+      "id": "minha-serie",
+      "nome": "Nome da série",
+      "livro_ordem": 1,
+      "autor": "Autor original (opcional)",
+      "apresentador": "Apresentador / instrutor (opcional)",
+      "descricao": "Descrição curta da série.",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PL_PLAYLIST_ID",
+      "capa_emoji": "📘",
+      "cor": "#4f8f9e"
+    }
+  ],
+
+  "videos": [
+    {
+      "_comentario": "Campos obrigatórios: id, titulo, youtubeId, categoria, canal. Os demais são opcionais.",
+      "id": "tut-001",
+      "titulo": "Exemplo de vídeo de tutorial",
+      "youtubeId": "REPLACE_WITH_11_CHAR_ID",
+      "categoria": "tutoriais",
+      "canal": "Nome do Canal",
+      "canalUrl": "https://www.youtube.com/@nome-do-canal",
+      "descricao": "Descrição curta do vídeo (máx. ~280 caracteres).",
+      "duracao": "10:00"
+    },
+    {
+      "id": "pal-001",
+      "titulo": "Exemplo de palestra",
+      "youtubeId": "REPLACE_WITH_11_CHAR_ID",
+      "categoria": "palestras",
+      "canal": "Nome do Canal",
+      "canalUrl": "https://www.youtube.com/@nome-do-canal",
+      "descricao": "Descrição curta da palestra.",
+      "duracao": "45:00"
+    },
+    {
+      "_comentario": "Vídeo dentro de uma série (categoria opcional, mas o campo 'serie' precisa bater com um id em series[]).",
+      "id": "serie-001",
+      "titulo": "Episódio 1 da série",
+      "youtubeId": "REPLACE_WITH_11_CHAR_ID",
+      "categoria": "tutoriais",
+      "serie": "minha-serie",
+      "ordem": 1,
+      "capitulo": "Cap. 1",
+      "canal": "Nome do Canal",
+      "canalUrl": "https://www.youtube.com/@nome-do-canal",
+      "descricao": "Descrição do primeiro episódio.",
+      "duracao": "30:00"
+    }
+  ]
+}

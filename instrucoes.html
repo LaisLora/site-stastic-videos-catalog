@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Como usar o Static Video Catalog — guia rápido do template." />
+  <meta name="theme-color" content="#2f6f7e" />
+  <title>Como usar — Static Video Catalog</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='80' font-size='80'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E" />
+</head>
+<body class="page-instrucoes">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Voltar ao início">
+        <span class="brand-icon" aria-hidden="true">🎬</span>
+        <span class="brand-text">
+          <strong>Static Video Catalog</strong>
+          <small>Catálogo estático de vídeos do YouTube</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html" class="nav-link">Início</a></li>
+          <li><a href="instrucoes.html" class="nav-link active" aria-current="page">Como usar</a></li>
+          <li><a href="index.html#favoritos" class="nav-link">Favoritos</a></li>
+        </ul>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container content-narrow" tabindex="-1">
+    <section class="hero">
+      <h1>Como usar</h1>
+      <p class="hero-subtitle">
+        Guia rápido para navegar pelo catálogo e para administradores que queiram
+        personalizar o conteúdo.
+      </p>
+    </section>
+
+    <ol class="passos" aria-label="Passo a passo">
+      <li class="passo">
+        <span class="passo-icone" aria-hidden="true">1️⃣</span>
+        <div>
+          <h2>Escolha uma categoria</h2>
+          <p>
+            Na página inicial, selecione uma das categorias disponíveis ou clique em
+            <em>Todas</em> para ver o catálogo completo.
+          </p>
+        </div>
+      </li>
+      <li class="passo">
+        <span class="passo-icone" aria-hidden="true">2️⃣</span>
+        <div>
+          <h2>Use a busca</h2>
+          <p>
+            A barra de busca filtra vídeos por título, canal ou categoria em tempo real.
+            Não é preciso apertar Enter.
+          </p>
+        </div>
+      </li>
+      <li class="passo">
+        <span class="passo-icone" aria-hidden="true">3️⃣</span>
+        <div>
+          <h2>Assista com privacidade</h2>
+          <p>
+            Clique em qualquer vídeo para abrir o player. Ele usa
+            <strong>youtube-nocookie.com</strong> (modo privacidade) e exibe a atribuição
+            ao canal original. Se algum vídeo tiver embed bloqueado pelo canal, use o
+            botão <em>Abrir no YouTube</em>.
+          </p>
+        </div>
+      </li>
+      <li class="passo">
+        <span class="passo-icone" aria-hidden="true">4️⃣</span>
+        <div>
+          <h2>Salve favoritos</h2>
+          <p>
+            Toque no coração dentro do player para salvar o vídeo em
+            <strong>Meus favoritos</strong>. Os favoritos ficam no seu navegador
+            (localStorage) e podem ser limpos a qualquer momento.
+          </p>
+        </div>
+      </li>
+      <li class="passo">
+        <span class="passo-icone" aria-hidden="true">5️⃣</span>
+        <div>
+          <h2>Compartilhe</h2>
+          <p>
+            O botão <strong>Compartilhar</strong> usa a API nativa do seu dispositivo
+            quando disponível. Caso contrário, o link é copiado para a área de transferência.
+          </p>
+        </div>
+      </li>
+      <li class="passo">
+        <span class="passo-icone" aria-hidden="true">6️⃣</span>
+        <div>
+          <h2>Ajuste o tema</h2>
+          <p>
+            O ícone 🌙 no topo alterna entre <strong>claro</strong> e <strong>escuro</strong>.
+            Por padrão, o site respeita a preferência do seu sistema operacional.
+          </p>
+        </div>
+      </li>
+    </ol>
+
+    <section class="info-card" aria-labelledby="adminTitulo">
+      <h2 id="adminTitulo">Para administradores</h2>
+      <p>
+        Toda a configuração do catálogo vive em <code>data/videos.json</code>. Para adicionar,
+        remover ou editar vídeos e categorias, basta editar esse arquivo.
+      </p>
+      <p>
+        O arquivo <code>data/videos.example.json</code> traz um exemplo completo com
+        categorias, séries opcionais e vídeos já preenchidos. Copie-o para
+        <code>data/videos.json</code> e substitua os IDs do YouTube pelos seus.
+      </p>
+      <p>
+        Para cada categoria nova, também é preciso adicionar um <code>&lt;button class="cat-card"&gt;</code>
+        no <code>index.html</code> (há um comentário no arquivo mostrando onde).
+      </p>
+    </section>
+
+    <p class="voltar-home">
+      <a href="index.html" class="btn btn-primary">← Voltar para a Home</a>
+    </p>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>Static Video Catalog</strong>
+        <p>Template open source · HTML + CSS + JS vanilla</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="index.html#favoritos">Favoritos</a>
+      </div>
+      <p class="footer-credits">Código-fonte sob licença MIT.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

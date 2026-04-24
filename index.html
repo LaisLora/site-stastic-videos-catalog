@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Catálogo estático de vídeos do YouTube — organize, favorite e compartilhe sem backend, sem build, sem dependências." />
+  <meta name="theme-color" content="#2f6f7e" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Static Video Catalog</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='80' font-size='80'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Static Video Catalog — ir para o início">
+        <span class="brand-icon" aria-hidden="true">🎬</span>
+        <span class="brand-text">
+          <strong>Static Video Catalog</strong>
+          <small>Catálogo estático de vídeos do YouTube</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html" class="nav-link active" aria-current="page">Início</a></li>
+          <li><a href="instrucoes.html" class="nav-link">Como usar</a></li>
+          <li><a href="#favoritos" class="nav-link" data-nav-favoritos>Favoritos</a></li>
+        </ul>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container" tabindex="-1">
+    <section class="hero" aria-labelledby="heroTitulo">
+      <h1 id="heroTitulo">Catálogo estático de vídeos</h1>
+      <p class="hero-subtitle">
+        Um template simples e acessível para organizar vídeos do YouTube em categorias,
+        com busca, favoritos e player integrado — sem backend, sem build, sem dependências.
+      </p>
+      <form class="search-bar" role="search" aria-label="Buscar vídeos" onsubmit="return false;">
+        <label class="visually-hidden" for="campoBusca">Buscar vídeos por título</label>
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="campoBusca"
+          name="busca"
+          placeholder="Buscar por título, canal ou categoria…"
+          autocomplete="off"
+          maxlength="80"
+          aria-describedby="buscaDica"
+        />
+        <button type="button" class="clear-btn" id="limparBusca" aria-label="Limpar busca" hidden>×</button>
+      </form>
+      <p id="buscaDica" class="hero-dica">Dica: use as categorias abaixo para filtrar rapidamente.</p>
+    </section>
+
+    <section class="categorias" aria-labelledby="catTitulo">
+      <h2 id="catTitulo" class="section-title">Categorias</h2>
+      <div class="cat-grid" role="list">
+        <button type="button" class="cat-card" data-categoria="todas" role="listitem" aria-pressed="true">
+          <span class="cat-emoji" aria-hidden="true">✨</span>
+          <span class="cat-nome">Todas</span>
+          <span class="cat-contagem" data-count="todas">0</span>
+        </button>
+        <!--
+          Os demais cards são opcionais. Para cada categoria adicionada em
+          data/videos.json, duplique o bloco abaixo ajustando:
+            data-categoria="<id da categoria>"
+            data-count="<mesmo id>"
+          Exemplo:
+          <button type="button" class="cat-card" data-categoria="tutoriais" role="listitem" aria-pressed="false">
+            <span class="cat-emoji" aria-hidden="true">📚</span>
+            <span class="cat-nome">Tutoriais</span>
+            <span class="cat-contagem" data-count="tutoriais">0</span>
+          </button>
+        -->
+      </div>
+    </section>
+
+    <section class="videos-section" aria-labelledby="videosTitulo">
+      <div class="section-head">
+        <h2 id="videosTitulo" class="section-title">
+          <span id="tituloListaVideos">Todos os vídeos</span>
+          <span class="counter" id="contadorResultados" aria-live="polite"></span>
+        </h2>
+      </div>
+
+      <div class="series-container" id="containerSeries" hidden></div>
+
+      <div class="video-grid" id="listaVideos" aria-live="polite" aria-busy="true">
+        <p class="loading-msg">Carregando vídeos…</p>
+      </div>
+
+      <p class="empty-msg" id="semResultados" hidden>
+        Nenhum vídeo encontrado. Tente outra busca ou selecione outra categoria.
+      </p>
+    </section>
+
+    <section class="favoritos-section" id="favoritos" aria-labelledby="favTitulo">
+      <div class="section-head">
+        <h2 id="favTitulo" class="section-title">
+          <span>Meus favoritos</span>
+          <span class="counter" id="contadorFavoritos" aria-live="polite"></span>
+        </h2>
+        <button type="button" class="btn btn-ghost" id="limparFavoritos" hidden>
+          Limpar todos
+        </button>
+      </div>
+      <div class="video-grid" id="listaFavoritos"></div>
+      <p class="empty-msg" id="semFavoritos">
+        Você ainda não tem vídeos favoritos. Clique no coração de qualquer vídeo para salvá-lo aqui.
+      </p>
+    </section>
+  </main>
+
+  <!-- Modal do player -->
+  <div
+    class="modal"
+    id="modalPlayer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitulo"
+    hidden
+  >
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-content" role="document">
+      <header class="modal-header">
+        <h3 id="modalTitulo">Título do vídeo</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fechar player">×</button>
+      </header>
+      <div class="player-wrapper" id="playerWrapper"></div>
+      <p class="player-hint" id="playerHint">
+        ℹ️ Alguns vídeos podem ter reprodução em outros sites desativada pelo canal.
+        Se o vídeo não carregar aqui, use o botão <strong>Abrir no YouTube</strong> abaixo.
+      </p>
+      <div class="player-meta">
+        <p class="player-canal">Canal: <a id="modalCanal" href="#" target="_blank" rel="noopener noreferrer">—</a></p>
+        <p class="player-desc" id="modalDescricao"></p>
+      </div>
+      <div class="player-actions">
+        <a class="btn btn-primary btn-youtube" id="btnAbrirYoutube" href="#" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">▶</span>
+          Abrir no YouTube
+        </a>
+        <button type="button" class="btn btn-secondary" id="btnFavoritar" aria-pressed="false">
+          <span class="fav-icon" aria-hidden="true">♡</span>
+          <span class="fav-label">Favoritar</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="btnCompartilhar">
+          <span aria-hidden="true">🔗</span>
+          Compartilhar
+        </button>
+      </div>
+      <p class="player-toast" id="playerToast" role="status" aria-live="polite" hidden></p>
+    </div>
+  </div>
+
+  <!-- Banner LGPD / privacidade -->
+  <div class="lgpd-banner" id="lgpdBanner" role="dialog" aria-labelledby="lgpdTitulo" aria-describedby="lgpdTexto" hidden>
+    <div class="lgpd-content">
+      <h2 id="lgpdTitulo">Aviso de privacidade</h2>
+      <p id="lgpdTexto">
+        Este site incorpora vídeos do YouTube (modo privacidade,
+        <code>youtube-nocookie.com</code>). Ao aceitar, permitimos o carregamento dos
+        vídeos embutidos e salvamos sua preferência no seu navegador (localStorage).
+        Nenhum dado pessoal é enviado a terceiros até você aceitar.
+      </p>
+      <ul class="lgpd-lista">
+        <li>✔ Sem cookies de terceiros até seu consentimento</li>
+        <li>✔ Sem rastreadores, analytics ou publicidade</li>
+        <li>✔ Você pode rever essa escolha a qualquer momento</li>
+      </ul>
+      <div class="lgpd-actions">
+        <button type="button" class="btn btn-primary" id="lgpdAceitar">Aceitar e continuar</button>
+        <button type="button" class="btn btn-secondary" id="lgpdRecusar">Recusar (modo seguro)</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>Static Video Catalog</strong>
+        <p>Template open source · HTML + CSS + JS vanilla</p>
+      </div>
+      <div class="footer-links">
+        <a href="instrucoes.html">Como usar</a>
+        <a href="#favoritos">Favoritos</a>
+        <button type="button" id="revisarLgpd" class="link-btn">Revisar consentimento</button>
+      </div>
+      <p class="footer-credits">
+        Código-fonte sob licença MIT. Vídeos pertencem aos seus respectivos canais no YouTube.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/lgpd.js" defer></script>
+  <script src="js/favoritos.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

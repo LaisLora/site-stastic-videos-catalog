@@ -1,0 +1,9 @@
+{
+  "_comentario": "Estrutura mínima vazia. Veja data/videos.example.json para um exemplo preenchido.",
+  "versao": "1.0.0",
+  "atualizado_em": "",
+  "fonte": "",
+  "categorias": [],
+  "series": [],
+  "videos": []
+}
